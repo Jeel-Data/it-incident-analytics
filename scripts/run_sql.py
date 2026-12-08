@@ -16,6 +16,9 @@ DB = Path(__file__).resolve().parent.parent / "data" / "incidents.db"
 
 
 def show(cur, max_rows=25):
+    if cur.description is None:  # not a SELECT (e.g. CREATE VIEW)
+        print("(done)\n")
+        return
     cols = [d[0] for d in cur.description]
     rows = cur.fetchall()
     shown = rows[:max_rows]
@@ -32,19 +35,23 @@ def show(cur, max_rows=25):
 
 def split_queries(text):
     """Yield (title, query) pairs from a .sql file."""
+    def has_sql(lines):
+        return any(l.strip() and not l.strip().startswith("--") and l.strip() != ";"
+                   for l in lines)
+
     title, buf = None, []
     for raw in text.splitlines():
         line = raw.strip()
-        if line.startswith("--") and not buf:
-            title = line.lstrip("- ").strip() or title
+        if not buf and (not line or line.startswith("--")):
+            if line.startswith("--"):
+                title = line.lstrip("- ").strip() or title
             continue
         buf.append(raw)
         if line.endswith(";"):
-            q = "\n".join(buf).strip()
-            if q.strip(";").strip():
-                yield title, q
+            if has_sql(buf):
+                yield title, "\n".join(buf).strip()
             title, buf = None, []
-    if "\n".join(buf).strip():
+    if has_sql(buf):
         yield title, "\n".join(buf).strip()
 
 
