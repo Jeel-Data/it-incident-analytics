@@ -8,24 +8,44 @@ FROM incidents
 LIMIT 5;
 
 -- Q1 How many tickets in total?
-
+Select Count(*) from incidents;
 
 -- Q2 10 most recent tickets: id, opened time, category, priority
+Select incident_id,opened_at,category,priority 
+FROM incidents
+Order by opened_at DESC
+LIMIT 10;
 
 
 -- Q3 P1 tickets in Banking Application
+Select *
+FROM incidents 
+Where priority = 'P1' AND category ='Banking Application';
 
 
 -- Q4 Tickets per status
+Select status ,Count (*) as Number_of_tickets 
+From incidents 
+Group BY status;
 
 
 -- Q5 Tickets per category, biggest first
-
+Select Category ,Count (*) as Number_of_tickets 
+From incidents 
+Group BY category
+ORDER BY Count (*)  DESC;
 
 -- Q6 Tickets per channel
+Select channel ,Count (*) as Number_of_tickets 
+From incidents 
+Group BY channel;
 
 
 -- Q7 Escalated tickets per region
+Select region ,Count (*) as Number_of_tickets 
+From incidents 
+Where escalated = 1
+Group BY Region
 
 
 -- Q8 Average CSAT overall (2 decimals)
