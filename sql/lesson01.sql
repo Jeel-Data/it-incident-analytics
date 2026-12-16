@@ -45,13 +45,18 @@ Group BY channel;
 Select region ,Count (*) as Number_of_tickets 
 From incidents 
 Where escalated = 1
-Group BY Region
+Group BY Region;
 
 
 -- Q8 Average CSAT overall (2 decimals)
 
+Select  Round(AVG(csat_score),2) as avg
+From incidents;
+
 
 -- Q9 Tickets with no CSAT response
+SELECT COUNT(*) FROM incidents 
+WHERE csat_score IS NULL;
 
 
 -- Q10 Average CSAT per category
