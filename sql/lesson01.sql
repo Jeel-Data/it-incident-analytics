@@ -60,12 +60,29 @@ WHERE csat_score IS NULL;
 
 
 -- Q10 Average CSAT per category
-
+SELECT category, ROUND(AVG(csat_score),2) AS avg_csat, count(csat_score) as num_ticket
+    FROM incidents 
+    GROUP BY category
+    ORDER BY avg_csat ASC;
 
 -- Q11 Tickets per month
+SELECT 
+    strftime('%Y-%m', opened_at) AS ticket_month,
+    COUNT(*) AS ticket_count
+FROM incidents
+GROUP BY strftime('%Y-%m', opened_at)
+ORDER BY ticket_month;
 
 
 -- Q12 Avg hours to resolve per category (resolved only), slowest first
+SELECT 
+    category,
+    Round(AVG((julianday(resolved_at)-julianday(opened_at))*24),1)as avg_hours,
+    Count(*) as num_tickets
+FROM incidents
+Where STATUS = 'Resolved'
+Group By category
+ORDER By avg_hours DESC;
 
 
 -- Q13 (stretch) % reopened per assigned_group
