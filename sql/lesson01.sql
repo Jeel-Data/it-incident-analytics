@@ -89,5 +89,11 @@ ORDER By avg_hours DESC;
 
 
 -- FINDING 1:
+Out of 5753 resolved tickets only 2161 were directed or answered survey that is 37.5% of resolved tickets that resulted into 4.17 csat, 
+it is possible some of user did not answer survey due to bad experience or something, next course of action would be to get 90% survey answered for each ticket. 
 -- FINDING 2:
+maximum number of tickets were recorded in Dec 2025, 421 tickets
+there can be number of reason behind it, major application had issues or people were going or returning from leave, we could increase agents to maintain goal. 
 -- FINDING 3:
+maximum escalation per region  is GTA Toronto 120 tickets from total 2021 tickets.
+ For all region 5%-65% tickets were escalated from total per region, that is well within margin.
